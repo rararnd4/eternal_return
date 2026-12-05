@@ -1,0 +1,35 @@
+{
+  "name": "eternal-return-slot-roulette",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data:inspect": "node --experimental-strip-types scripts/fetch-data.ts",
+    "data:schema": "node --experimental-strip-types scripts/fetch-data.ts --schema",
+    "data:fetch": "node --experimental-strip-types scripts/fetch-data.ts --write",
+    "dev": "vite",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "prebuild": "npm run data:fetch",
+    "build": "npm run build:offline",
+    "build:offline": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "~5.9.2",
+    "vite": "^7.0.0"
+  }
+}

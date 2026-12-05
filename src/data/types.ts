@@ -1,0 +1,20 @@
+export const grades = ["Common", "Uncommon", "Rare", "Epic", "Legend", "Mythic"] as const;
+export type Grade = (typeof grades)[number];
+export const slots = ["weapon", "chest", "head", "arm", "leg"] as const;
+export type Slot = (typeof slots)[number];
+export type Named = { code: number; name: string };
+export type WeaponProfile = { name: string; range?: string; combatStyle?: string };
+export type Character = Named & { weapons: string[]; weaponProfiles?: Partial<Record<string, WeaponProfile>> };
+export type Trait = Named & { group: string; tier: "Core" | "Sub1" | "Sub2" };
+export type Item = Named & {
+  slot: Slot;
+  grade: Grade;
+  weaponType?: string;
+  only?: number[];
+  except?: number[];
+  recipe?: string[];
+  rareMaterials?: string[];
+  uniqueStats?: string[];
+  specialAbility?: string;
+};
+export type Catalog = { characters: Character[]; traits: Trait[]; items: Item[] };
